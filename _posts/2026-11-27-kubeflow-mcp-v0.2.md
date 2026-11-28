@@ -272,9 +272,8 @@ Start locally with an MCP-compatible assistant, or use the deployment examples t
 - **Kubernetes:** Run the server as an HTTP service with a ServiceAccount and Trainer RBAC.
 - **kagent:** Register the server with kagent to discover and invoke Kubeflow tools through an agent interface.
 - **agentgateway:** Route MCP traffic through a shared gateway with network controls, rate limits, and timeouts.
-- **Observability:** Add OpenTelemetry collection and Grafana dashboards to inspect requests and operational signals.
 
-Follow the [integration examples](https://github.com/kubeflow/mcp-server/tree/0.2.1/examples) for prerequisites and configuration.
+Optionally, add OpenTelemetry collection and Grafana dashboards alongside any deployment path to inspect requests and operational signals. Follow the [integration examples](https://github.com/kubeflow/mcp-server/tree/0.2.1/examples) for prerequisites and configuration.
 
 ---
 

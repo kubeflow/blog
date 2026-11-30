@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="twitter:card" content="summary_large_image" /><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Kubeflow MCP v0.2: Beyond Training… Run, Monitor and Tune Through Conversation | Kubeflow</title>
+<meta name="generator" content="Jekyll v4.1.1" />
+<meta property="og:title" content="Kubeflow MCP v0.2: Beyond Training… Run, Monitor and Tune Through Conversation" />
+<meta name="author" content="Pratik Naik, Abhijeet Dhumal" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Kubeflow MCP Server v0.2 expands AI agent access across Kubeflow with new Pipelines, Spark, and Optimizer (Katib) client integrations, enhanced Trainer diagnostics, guided workflows, and safety-first operations." />
+<meta property="og:description" content="Kubeflow MCP Server v0.2 expands AI agent access across Kubeflow with new Pipelines, Spark, and Optimizer (Katib) client integrations, enhanced Trainer diagnostics, guided workflows, and safety-first operations." />
+<link rel="canonical" href="https://blog.kubeflow.org/kubeflow-mcp-v0.2/" />
+<meta property="og:url" content="https://blog.kubeflow.org/kubeflow-mcp-v0.2/" />
+<meta property="og:site_name" content="Kubeflow" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-11-27T00:00:00-06:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Kubeflow MCP v0.2: Beyond Training… Run, Monitor and Tune Through Conversation" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Pratik Naik, Abhijeet Dhumal"},"dateModified":"2026-11-27T00:00:00-06:00","datePublished":"2026-11-27T00:00:00-06:00","description":"Kubeflow MCP Server v0.2 expands AI agent access across Kubeflow with new Pipelines, Spark, and Optimizer (Katib) client integrations, enhanced Trainer diagnostics, guided workflows, and safety-first operations.","headline":"Kubeflow MCP v0.2: Beyond Training… Run, Monitor and Tune Through Conversation","mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.kubeflow.org/kubeflow-mcp-v0.2/"},"url":"https://blog.kubeflow.org/kubeflow-mcp-v0.2/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/css/style.css"><link type="application/atom+xml" rel="alternate" href="https://blog.kubeflow.org/feed.xml" title="Kubeflow" /><!-- the google_analytics_id gets auto inserted from the config file -->
+
+
+
+<script>(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)})(window,document,'script','//www.google-analytics.com/analytics.js','ga');ga('create','UA-135379910-2','auto');ga('require','displayfeatures');ga('send','pageview');</script>
+
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicons/favicon-16x16.png">
+<link rel="shortcut icon" type="image/x-icon" href="/images/favicons/favicon.ico">
+<link rel="manifest" href="/images/favicons/site.webmanifest">
+<link rel="mask-icon" href="/images/favicons/safari-pinned-tab.svg" color="#ffffff">
+<meta name="msapplication-config" content="/images/favicons/browserconfig.xml" />
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="theme-color" content="#ffffff"><!-- remove conflicting design language, especially for unvisited links: <link href="https://unpkg.com/@primer/css/dist/primer.css" rel="stylesheet" /> -->
+<link rel="stylesheet" href="//use.fontawesome.com/releases/v5.0.7/css/all.css">
+
+<script>
+function wrap_img(fn) {
+    if (document.attachEvent ? document.readyState === "complete" : document.readyState !== "loading") {
+        var elements = document.querySelectorAll(".post img");
+        Array.prototype.forEach.call(elements, function(el, i) {
+            if (el.getAttribute("title") && (el.className != "emoji")) {
+                const caption = document.createElement('figcaption');
+                var node = document.createTextNode(el.getAttribute("title"));
+                caption.appendChild(node);
+                const wrapper = document.createElement('figure');
+                wrapper.className = 'image';
+                el.parentNode.insertBefore(wrapper, el);
+                el.parentNode.removeChild(el);
+                wrapper.appendChild(el);
+                wrapper.appendChild(caption);
+            }
+        });
+    } else { document.addEventListener('DOMContentLoaded', fn); }
+}
+window.onload = wrap_img;
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function(){
+    // add link icon to anchor tags
+    var elem = document.querySelectorAll(".anchor-link")
+    elem.forEach(e => (e.innerHTML = '<i class="fas fa-link fa-xs"></i>'));
+    });
+</script>
+</head>
+<body><header class="site-header">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/">Kubeflow</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger"><a class="page-link" href="/about/">About</a><a class="page-link" href="/search/">Search</a><a class="page-link" href="/categories/">Tags</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">Kubeflow MCP v0.2: Beyond Training… Run, Monitor and Tune Through Conversation</h1><p class="page-description">Kubeflow MCP Server v0.2 expands AI agent access across Kubeflow with new Pipelines, Spark, and Optimizer (Katib) client integrations, enhanced Trainer diagnostics, guided workflows, and safety-first operations.</p><p class="post-meta post-meta-title"><time class="dt-published" datetime="2026-11-27T00:00:00-06:00" itemprop="datePublished">
+        Nov 27, 2026
+      </time>• 
+          <span itemprop="author" itemscope itemtype="http://schema.org/Person">
+            <span class="p-author h-card" itemprop="name">Pratik Naik, Abhijeet Dhumal</span></span>
+       • <span class="read-time" title="Estimated read time">
+    
+    
+      10 min read
+    
+</span></p>
+
+    
+      <p class="category-tags"><i class="fas fa-tags category-tags-icon"></i></i> 
+      
+        <a class="category-tags-link" href="/categories/#release">release</a>
+        &nbsp;
+      
+        <a class="category-tags-link" href="/categories/#mcp">mcp</a>
+        
+      
+      </p>
+    
+
+    </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <ul id="toc" class="section-nav">
+<li class="toc-entry toc-h2"><a href="#whats-new-in-v02">What’s New in v0.2?</a></li>
+<li class="toc-entry toc-h2"><a href="#multi-client-architecture">Multi-Client Architecture</a></li>
+<li class="toc-entry toc-h2"><a href="#key-features">Key Features</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#kubeflow-pipelines-client-14-tools">Kubeflow Pipelines Client (14 Tools)</a></li>
+<li class="toc-entry toc-h3"><a href="#spark-client-5-tools">Spark Client (5 Tools)</a></li>
+<li class="toc-entry toc-h3"><a href="#optimizer-katib-client-17-tools">Optimizer (Katib) Client (17 Tools)</a></li>
+<li class="toc-entry toc-h3"><a href="#beyond-new-clients-a-stronger-kubeflow-mcp">Beyond New Clients: A Stronger Kubeflow MCP</a></li>
+<li class="toc-entry toc-h3"><a href="#guided-workflows--token-efficient-modes">Guided Workflows &amp; Token-Efficient Modes</a></li>
+<li class="toc-entry toc-h3"><a href="#safety--access-control">Safety &amp; Access Control</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#get-started">Get Started</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#install--configure">Install &amp; Configure</a></li>
+<li class="toc-entry toc-h3"><a href="#connect-your-agent">Connect Your Agent</a></li>
+<li class="toc-entry toc-h3"><a href="#from-your-workstation-to-your-cluster">From Your Workstation to Your Cluster</a></li>
+</ul>
+</li>
+<li class="toc-entry toc-h2"><a href="#whats-next">What’s Next?</a></li>
+<li class="toc-entry toc-h2"><a href="#get-involved">Get Involved</a></li>
+<li class="toc-entry toc-h2"><a href="#references">References</a></li>
+</ul><p>AI agents are rapidly becoming a standard interface for operating software systems, yet machine learning infrastructure remains fragmented across separate APIs, SDKs, and operational workflows. The <strong>Kubeflow MCP Server</strong> bridges that gap through the <a href="https://modelcontextprotocol.io/">Model Context Protocol (MCP)</a>, giving AI agents a consistent, safety-first way to discover capabilities, execute workloads, and monitor clusters.</p>
+
+<p>With <strong>v0.2</strong>, the server expands from a Trainer-focused integration into a <strong>multi-client platform</strong>:</p>
+
+<ul>
+  <li>
+<strong>3 new Kubeflow clients:</strong> Pipelines (14 tools), Spark (5 tools), and Optimizer / Katib (17 tools)—growing the server from 23 to <strong>59 tools</strong>.</li>
+  <li>
+<strong>Richer Trainer diagnostics:</strong> GPU allocation previews, pod blockers, per-step status, cursor-based log polling, and full confirm-gate coverage.</li>
+  <li>
+<strong>Modern protocol core:</strong> Upgraded to <strong>FastMCP 4</strong>, <strong>MCP SDK v2</strong>, and <strong>Kubeflow SDK 0.5.0</strong>.</li>
+  <li>
+<strong>Cluster deployment examples:</strong> Ready-to-use manifests for Kubernetes, kagent, and agentgateway with optional observability—see <a href="#from-your-workstation-to-your-cluster">From Your Workstation to Your Cluster</a>.</li>
+  <li>
+<strong>Hardened safety &amp; skills foundation:</strong> Strict JWT auth, fail-closed policies, and a GitHub-hosted <strong>Agent Skills catalog</strong> skeleton.</li>
+</ul>
+
+<p><img src="/images/2026-11-27-kubeflow-mcp-v0.2/mcp-v0.2-intro.png" alt="Kubeflow MCP v0.2: from manual workflows to conversational ML" style="border: 1.5px solid #334155; border-radius: 8px;"></p>
+
+<p>One MCP server, multiple Kubeflow clients, and a unified interface for AI agents. Let’s walk through what’s new and how to get started.</p>
+
+<hr>
+
+<h2 id="whats-new-in-v02">
+<a class="anchor" href="#whats-new-in-v02" aria-hidden="true"><span class="octicon octicon-link"></span></a>What’s New in v0.2?</h2>
+
+<p>The biggest change in v0.2 is the expansion from a single-client Trainer server into a modular multi-client architecture, letting users enable only the Kubeflow components installed on their cluster.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Client</th>
+      <th>CLI Flag</th>
+      <th>Status</th>
+      <th style="text-align: right">Tools</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Kubeflow Trainer</strong></td>
+      <td>
+<code class="language-plaintext highlighter-rouge">--clients trainer</code> <em>(default)</em>
+</td>
+      <td>Available <em>(enhanced in v0.2)</em>
+</td>
+      <td style="text-align: right">21 <em>(+ 2 shared health tools = 23)</em>
+</td>
+      <td>Distributed training, fine-tuning, resource previews, pod diagnostics, and runtime management</td>
+    </tr>
+    <tr>
+      <td><strong>Kubeflow Pipelines</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">--clients pipelines</code></td>
+      <td>New in v0.2</td>
+      <td style="text-align: right">14</td>
+      <td>Pipeline authoring, discovery, experiments, run execution, monitoring, and lifecycle</td>
+    </tr>
+    <tr>
+      <td><strong>Spark</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">--clients spark</code></td>
+      <td>New in v0.2</td>
+      <td style="text-align: right">5</td>
+      <td>SparkConnect session discovery, provisioning, driver logs, and teardown</td>
+    </tr>
+    <tr>
+      <td><strong>Optimizer (Katib)</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">--clients optimizer</code></td>
+      <td>New in v0.2</td>
+      <td style="text-align: right">17</td>
+      <td>Katib pre-flight checks, HPO experiment creation, trial monitoring, and lifecycle</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The Trainer client remains the default foundation (with two shared server-level health tools, <code class="language-plaintext highlighter-rouge">health_check</code> and <code class="language-plaintext highlighter-rouge">get_server_logs</code>, always available), while <strong>Pipelines</strong>, <strong>Spark</strong>, and <strong>Optimizer (Katib)</strong> add 36 new tools for a total of <strong>59 tools</strong> across four active clients.</p>
+
+<hr>
+
+<h2 id="multi-client-architecture">
+<a class="anchor" href="#multi-client-architecture" aria-hidden="true"><span class="octicon octicon-link"></span></a>Multi-Client Architecture</h2>
+
+<p>The v0.2 architecture centers on a single MCP Server process (<code class="language-plaintext highlighter-rouge">kubeflow-mcp serve</code>) that dynamically loads client modules and applies shared security, policy, resilience, and observability layers to every tool call.</p>
+
+<ul>
+  <li>
+<strong>Modular client ownership:</strong> Each client packages its own tools, workflow phases, instruction sections, and <code class="language-plaintext highlighter-rouge">client://guides/*</code> MCP resources.</li>
+  <li>
+<strong>Shared server core:</strong> Every loaded client automatically inherits authentication, persona gating, audit logging, rate limiting, and circuit breakers.</li>
+</ul>
+
+<hr>
+
+<h2 id="key-features">
+<a class="anchor" href="#key-features" aria-hidden="true"><span class="octicon octicon-link"></span></a>Key Features</h2>
+
+<h3 id="kubeflow-pipelines-client-14-tools">
+<a class="anchor" href="#kubeflow-pipelines-client-14-tools" aria-hidden="true"><span class="octicon octicon-link"></span></a>Kubeflow Pipelines Client (14 Tools)</h3>
+
+<p>The <strong>Kubeflow Pipelines Client</strong> wraps <code class="language-plaintext highlighter-rouge">kubeflow.pipelines.PipelinesClient</code> (<code class="language-plaintext highlighter-rouge">kubeflow-mcp[pipelines]</code>). Beyond discovering and running existing pipelines, v0.2 includes <strong>pipeline authoring</strong> and <strong>experiment management</strong> across 14 tools spanning discovery, authoring, runs, monitoring, and lifecycle (see the <a href="https://github.com/kubeflow/mcp-server/blob/0.2.1/README.md#available-tools">available tools documentation</a> for the full list).</p>
+
+<p><img src="/images/2026-11-27-kubeflow-mcp-v0.2/mcp-pipelines-workflow.png" alt="Kubeflow MCP Pipelines workflow" style="border: 1.5px solid #334155; border-radius: 8px;"></p>
+
+<ul>
+  <li>
+<strong>Sandboxed authoring:</strong> <code class="language-plaintext highlighter-rouge">create_pipeline</code> AST-validates KFP v2 Python code and compiles it in an isolated <code class="language-plaintext highlighter-rouge">python -I</code> subprocess before uploading.</li>
+  <li>
+<strong>Role-based guards:</strong> Since KFP does not support MCP ownership labels, authoring and stop/retry require <code class="language-plaintext highlighter-rouge">ml-engineer</code>, while deletes require <code class="language-plaintext highlighter-rouge">platform-admin</code>.</li>
+</ul>
+
+<p><strong>Example interaction:</strong></p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>User: "List our pipelines and start a run of the customer-churn pipeline."
+
+1. Agent calls list_pipelines()
+   → Returns registered pipelines including "customer-churn"
+
+2. Agent calls get_pipeline(name="customer-churn")
+   → Inspects latest version and expected parameters
+
+3. Agent calls create_pipeline_run(pipeline="customer-churn",
+                                   experiment="weekly-eval",
+                                   confirmed=False)
+   → Returns preview of the run configuration for review
+
+4. User: "Looks good, run it."
+   Agent calls create_pipeline_run(..., confirmed=True)
+   → Starts pipeline run and returns run_id
+
+5. Agent calls get_pipeline_run(run_id="&lt;run-id&gt;")
+   → Tracks task states; calls get_pipeline_logs() if any task fails
+</code></pre></div></div>
+
+<hr>
+
+<h3 id="spark-client-5-tools">
+<a class="anchor" href="#spark-client-5-tools" aria-hidden="true"><span class="octicon octicon-link"></span></a>Spark Client (5 Tools)</h3>
+
+<p>The <strong>Spark Client</strong> wraps <code class="language-plaintext highlighter-rouge">kubeflow.spark.SparkClient</code> (via <code class="language-plaintext highlighter-rouge">kubeflow-mcp[spark]</code>) to manage <strong>SparkConnect</strong> sessions on Kubernetes across 5 tools covering discovery, session lifecycle, and driver logs—returning connection info so PySpark attaches directly without proxying Spark RPCs (see the <a href="https://github.com/kubeflow/mcp-server/blob/0.2.1/README.md#available-tools">available tools documentation</a>).</p>
+
+<p><img src="/images/2026-11-27-kubeflow-mcp-v0.2/mcp-spark-workflow.png" alt="Kubeflow MCP Spark session workflow" style="border: 1.5px solid #334155; border-radius: 8px;"></p>
+
+<p><strong>Example interaction:</strong></p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>User: "Show me the currently available Spark sessions and check the logs for spark-etl-dev."
+
+1. Agent calls list_spark_sessions()
+   → Returns active SparkConnect sessions and states (Ready / Provisioning / Failed)
+
+2. Agent calls get_spark_session(name="spark-etl-dev")
+   → Returns driver pod status, service name, and SparkConnect endpoint
+
+3. Agent calls get_spark_session_logs(name="spark-etl-dev", tail_lines=100)
+   → Returns bounded driver logs for diagnostics
+</code></pre></div></div>
+
+<hr>
+
+<h3 id="optimizer-katib-client-17-tools">
+<a class="anchor" href="#optimizer-katib-client-17-tools" aria-hidden="true"><span class="octicon octicon-link"></span></a>Optimizer (Katib) Client (17 Tools)</h3>
+
+<p>The <strong>Optimizer (Katib) Client</strong> wraps <code class="language-plaintext highlighter-rouge">kubeflow.optimizer.OptimizerClient</code> (included in the base <code class="language-plaintext highlighter-rouge">kubeflow-mcp</code> install) to bring end-to-end hyperparameter optimization (HPO) workflows to AI agents across 17 tools covering pre-flight checks, discovery, experiment creation, trial monitoring, and lifecycle (see the <a href="https://github.com/kubeflow/mcp-server/blob/0.2.1/README.md#available-tools">available tools documentation</a>).</p>
+
+<p><img src="/images/2026-11-27-kubeflow-mcp-v0.2/mcp-katib-workflow.png" alt="Kubeflow MCP Katib optimization workflow" style="border: 1.5px solid #334155; border-radius: 8px;"></p>
+
+<ul>
+  <li>
+<strong>Flexible HPO creation:</strong> <code class="language-plaintext highlighter-rouge">create_hpo_experiment</code> supports 7 built-in search algorithms (<code class="language-plaintext highlighter-rouge">random</code>, <code class="language-plaintext highlighter-rouge">grid</code>, <code class="language-plaintext highlighter-rouge">tpe</code>, <code class="language-plaintext highlighter-rouge">cmaes</code>, <code class="language-plaintext highlighter-rouge">sobol</code>, Bayesian, multivariate TPE); use <code class="language-plaintext highlighter-rouge">create_hpo_experiment_from_spec</code> for Hyperband, early stopping, or NAS.</li>
+  <li>
+<strong>Safe scaling:</strong> Katib has no pause—lowering <code class="language-plaintext highlighter-rouge">parallel_trial_count</code> deletes active trials—so <code class="language-plaintext highlighter-rouge">update_hpo_experiment</code> is marked <code class="language-plaintext highlighter-rouge">[DESTRUCTIVE]</code>, restricted to <code class="language-plaintext highlighter-rouge">ml-engineer+</code>, and previews affected trials before confirmation.</li>
+  <li>
+<strong>Prerequisite:</strong> Requires Katib <code class="language-plaintext highlighter-rouge">v0.19</code> and namespace label <code class="language-plaintext highlighter-rouge">katib.kubeflow.org/metrics-collector-injection=enabled</code>.</li>
+</ul>
+
+<p><strong>Example interaction:</strong></p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>User: "Tune learning rate and batch size for my training job using TPE."
+
+1. Agent calls katib_pre_flight()
+   → Verifies Katib Experiment CRD and controller health
+
+2. Agent calls create_hpo_experiment(name="lr-bs-sweep",
+                                     algorithm="tpe",
+                                     ...,
+                                     confirmed=False)
+   → Returns experiment preview with search space, objective, and trial budget
+
+3. User: "Approved, start the sweep."
+   Agent calls create_hpo_experiment(..., confirmed=True)
+   → Creates Katib Experiment "lr-bs-sweep"
+
+4. Agent calls wait_for_hpo_experiment("lr-bs-sweep")
+   → Waits for the experiment to complete (or polls with get_hpo_experiment_status())
+
+5. Agent calls get_best_trial("lr-bs-sweep")
+   → Returns best hyperparameters and objective metric (ready to feed into fine_tune())
+</code></pre></div></div>
+
+<hr>
+
+<h3 id="beyond-new-clients-a-stronger-kubeflow-mcp">
+<a class="anchor" href="#beyond-new-clients-a-stronger-kubeflow-mcp" aria-hidden="true"><span class="octicon octicon-link"></span></a>Beyond New Clients: A Stronger Kubeflow MCP</h3>
+
+<p>Beyond the new integrations, v0.2 improves how agents interact with Kubeflow and how teams deploy and operate the server:</p>
+
+<ul>
+  <li>
+<strong>Consistent controls across clients:</strong> Preview-and-confirm behavior covers mutating operations, while stricter JWT validation and fail-closed configuration help preserve access boundaries.</li>
+  <li>
+<strong>Better workload visibility:</strong> Trainer adds GPU allocation reporting, per-step status, scheduling diagnostics, and incremental log retrieval. Trace-ID correlation helps operators follow requests through server logs and traces.</li>
+  <li>
+<strong>Updated protocol and SDK support:</strong> FastMCP 4, MCP SDK v2, and Kubeflow SDK 0.5.0 update the server’s integration foundation.</li>
+  <li>
+<strong>More deployment options:</strong> Kubernetes, kagent, and agentgateway examples provide starting points for cluster deployments, with optional OpenTelemetry collection and Grafana dashboards.</li>
+  <li>
+<strong>A foundation for reusable skills:</strong> The GitHub-hosted catalog establishes packaging for future Kubeflow workflow skills.</li>
+</ul>
+
+<hr>
+
+<h3 id="guided-workflows--token-efficient-modes">
+<a class="anchor" href="#guided-workflows--token-efficient-modes" aria-hidden="true"><span class="octicon octicon-link"></span></a>Guided Workflows &amp; Token-Efficient Modes</h3>
+
+<p>Every client organizes its tools into logical workflow phases and injects <code class="language-plaintext highlighter-rouge">_meta.phase</code> and <code class="language-plaintext highlighter-rouge">_meta.next</code> workflow hints (automatically withheld when blockers or preview gates are returned):</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Client</th>
+      <th>Workflow Phases</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Trainer</strong></td>
+      <td>Planning, Discovery, Training, Monitoring, Lifecycle, Platform <em>(+ server-level Health)</em>
+</td>
+    </tr>
+    <tr>
+      <td><strong>Pipelines</strong></td>
+      <td>Discovery, Authoring, Monitoring, Runs, Lifecycle</td>
+    </tr>
+    <tr>
+      <td><strong>Spark</strong></td>
+      <td>Discovery, Sessions, Monitoring</td>
+    </tr>
+    <tr>
+      <td><strong>Optimizer (Katib)</strong></td>
+      <td>Planning, Discovery, Optimization, Monitoring, Lifecycle</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Read first. Mutate later.</strong> Planning, discovery, and monitoring tools establish cluster readiness and current state before any mutating operation is previewed or executed.</p>
+
+<p>When enabling multiple clients together, use <strong>progressive</strong> or <strong>semantic</strong> tool loading modes to keep token usage compact:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Mode</th>
+      <th style="text-align: right">Tools Exposed Up Front</th>
+      <th>How It Works</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+<code class="language-plaintext highlighter-rouge">full</code> <em>(default)</em>
+</td>
+      <td style="text-align: right">Up to 59</td>
+      <td>Registers every allowed tool directly</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">progressive</code></td>
+      <td style="text-align: right">3</td>
+      <td>Hierarchical discovery via <code class="language-plaintext highlighter-rouge">list_tools</code>, <code class="language-plaintext highlighter-rouge">describe_tools</code>, <code class="language-plaintext highlighter-rouge">execute_tool</code>
+</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">semantic</code></td>
+      <td style="text-align: right">2</td>
+      <td>Natural-language search via <code class="language-plaintext highlighter-rouge">find_tools</code> and <code class="language-plaintext highlighter-rouge">execute_tool</code>
+</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Both dynamic modes preserve full argument validation, per-tool circuit breakers, and <code class="language-plaintext highlighter-rouge">_meta.next</code> workflow hints.</p>
+
+<hr>
+
+<h3 id="safety--access-control">
+<a class="anchor" href="#safety--access-control" aria-hidden="true"><span class="octicon octicon-link"></span></a>Safety &amp; Access Control</h3>
+
+<p>Every mutating tool follows a <strong>two-phase confirmation</strong> flow (<code class="language-plaintext highlighter-rouge">confirmed=False</code> returns a preview after validation, namespace, and ownership checks; <code class="language-plaintext highlighter-rouge">confirmed=True</code> executes). Destructive operations carry <code class="language-plaintext highlighter-rouge">destructiveHint: True</code> and can be blocked together via <code class="language-plaintext highlighter-rouge">risk:destructive</code> in <code class="language-plaintext highlighter-rouge">~/.kf-mcp-policy.yaml</code>.</p>
+
+<p>Four built-in personas progressively scope tool access (custom personas and namespace allowlists are supported via policy files):</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Persona</th>
+      <th style="text-align: right">Tools <em>(all 4 clients)</em>
+</th>
+      <th>Scope</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+<code class="language-plaintext highlighter-rouge">readonly</code> <em>(default)</em>
+</td>
+      <td style="text-align: right">34</td>
+      <td>Planning, discovery, logs, events, and health checks</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">data-scientist</code></td>
+      <td style="text-align: right">45</td>
+      <td>+ submitting runs/sessions and deleting own MCP-managed resources</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">ml-engineer</code></td>
+      <td style="text-align: right">54</td>
+      <td>+ container training, suspend/resume, pipeline authoring, HPO spec/update, CRD inspection</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">platform-admin</code></td>
+      <td style="text-align: right">59</td>
+      <td>Full access, including runtime and pipeline/experiment administration</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Built-in safeguards include fail-closed policy/config loading, strict Bearer/JWT HTTP auth, DNS rebinding protection, input/AST validation, log redaction, rate limits, and per-tool circuit breakers. See <a href="https://github.com/kubeflow/mcp-server/blob/main/docs/design/mutation-safety.md"><code class="language-plaintext highlighter-rouge">docs/design/mutation-safety.md</code></a> and <a href="https://github.com/kubeflow/mcp-server/blob/main/SECURITY.md"><code class="language-plaintext highlighter-rouge">SECURITY.md</code></a> for details.</p>
+
+<hr>
+
+<h2 id="get-started">
+<a class="anchor" href="#get-started" aria-hidden="true"><span class="octicon octicon-link"></span></a>Get Started</h2>
+
+<h3 id="install--configure">
+<a class="anchor" href="#install--configure" aria-hidden="true"><span class="octicon octicon-link"></span></a>Install &amp; Configure</h3>
+
+<p><strong>Prerequisites:</strong> Python <code class="language-plaintext highlighter-rouge">3.10–3.12</code>, Kubernetes <code class="language-plaintext highlighter-rouge">&gt;= 1.27</code>, Kubeflow SDK <code class="language-plaintext highlighter-rouge">&gt;= 0.5.0, &lt; 0.6.0</code> (bundled), and the target Kubeflow components installed on your cluster (Trainer <code class="language-plaintext highlighter-rouge">&gt;= 2.3.0, &lt; 2.4.0</code>; Katib <code class="language-plaintext highlighter-rouge">v0.19</code> with namespace label <code class="language-plaintext highlighter-rouge">katib.kubeflow.org/metrics-collector-injection=enabled</code>; Kubeflow Pipelines; and/or Spark Operator).</p>
+
+<p>The default install includes <strong>Trainer</strong> and <strong>Optimizer (Katib)</strong>. Install optional extras for <strong>Pipelines</strong> and <strong>Spark</strong>:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Base install (Trainer + Optimizer)</span>
+pip <span class="nb">install </span>kubeflow-mcp
+
+<span class="c"># Optional client extras</span>
+pip <span class="nb">install</span> <span class="s2">"kubeflow-mcp[pipelines]"</span>   <span class="c"># Kubeflow Pipelines (kfp)</span>
+pip <span class="nb">install</span> <span class="s2">"kubeflow-mcp[spark]"</span>       <span class="c"># SparkConnect sessions</span>
+pip <span class="nb">install</span> <span class="s2">"kubeflow-mcp[all]"</span>         <span class="c"># All client extras</span>
+</code></pre></div></div>
+
+<p>Enable the clients you need with <code class="language-plaintext highlighter-rouge">--clients</code> and choose a persona (<code class="language-plaintext highlighter-rouge">readonly</code> is the default; use <code class="language-plaintext highlighter-rouge">data-scientist</code> or higher to submit workloads):</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Multi-client server (stdio transport)</span>
+kubeflow-mcp serve <span class="se">\</span>
+  <span class="nt">--clients</span> trainer,pipelines,spark,optimizer <span class="se">\</span>
+  <span class="nt">--persona</span> data-scientist
+
+<span class="c"># Optional: use progressive mode to expose 3 meta-tools instead of all 59 tools</span>
+kubeflow-mcp serve <span class="se">\</span>
+  <span class="nt">--clients</span> trainer,pipelines,spark,optimizer <span class="se">\</span>
+  <span class="nt">--persona</span> data-scientist <span class="se">\</span>
+  <span class="nt">--mode</span> progressive
+</code></pre></div></div>
+
+<h3 id="connect-your-agent">
+<a class="anchor" href="#connect-your-agent" aria-hidden="true"><span class="octicon octicon-link"></span></a>Connect Your Agent</h3>
+
+<p>For example, configure <strong>Cursor</strong> in <code class="language-plaintext highlighter-rouge">.cursor/mcp.json</code>:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"mcpServers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"kubeflow"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"kubeflow-mcp"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="s2">"serve"</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"--clients"</span><span class="p">,</span><span class="w"> </span><span class="s2">"trainer,pipelines,spark,optimizer"</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"--persona"</span><span class="p">,</span><span class="w"> </span><span class="s2">"data-scientist"</span><span class="w">
+      </span><span class="p">]</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Or register directly with <strong>Claude Code</strong>:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>claude mcp add kubeflow <span class="nt">--</span> kubeflow-mcp serve <span class="se">\</span>
+  <span class="nt">--clients</span> trainer,pipelines,spark,optimizer <span class="se">\</span>
+  <span class="nt">--persona</span> data-scientist
+</code></pre></div></div>
+
+<p>For Docker/HTTP deployments, cluster verification, RBAC YAML, and troubleshooting, see the <a href="https://github.com/kubeflow/mcp-server/blob/main/docs/quickstart.md">Quickstart &amp; Troubleshooting Guide</a>. See the full <a href="https://github.com/kubeflow/mcp-server/releases/tag/0.2.1">v0.2.1 release notes</a> for the complete changelog.</p>
+
+<h3 id="from-your-workstation-to-your-cluster">
+<a class="anchor" href="#from-your-workstation-to-your-cluster" aria-hidden="true"><span class="octicon octicon-link"></span></a>From Your Workstation to Your Cluster</h3>
+
+<p>Start locally with an MCP-compatible assistant, or use the deployment examples to bring Kubeflow MCP into your cluster:</p>
+
+<p><img src="/images/2026-11-27-kubeflow-mcp-v0.2/mcp-deployment-paths.png" alt="Kubeflow MCP deployment paths: local development, standalone Kubernetes, and kagent through agentgateway, with optional observability" style="border: 1.5px solid #334155; border-radius: 8px;"></p>
+
+<ul>
+  <li>
+<strong>Kubernetes:</strong> Run the server as an HTTP service with a ServiceAccount and Trainer RBAC.</li>
+  <li>
+<strong>kagent:</strong> Register the server with kagent to discover and invoke Kubeflow tools through an agent interface.</li>
+  <li>
+<strong>agentgateway:</strong> Route MCP traffic through a shared gateway with network controls, rate limits, and timeouts.</li>
+</ul>
+
+<p>Optionally, add OpenTelemetry collection and Grafana dashboards alongside any deployment path to inspect requests and operational signals. Follow the <a href="https://github.com/kubeflow/mcp-server/tree/0.2.1/examples">integration examples</a> for prerequisites and configuration.</p>
+
+<hr>
+
+<h2 id="whats-next">
+<a class="anchor" href="#whats-next" aria-hidden="true"><span class="octicon octicon-link"></span></a>What’s Next?</h2>
+
+<p>With four component clients available, the next opportunity is to make Kubeflow workflows easier to discover, reuse, and operate across AI assistants. Proposed directions include:</p>
+
+<ul>
+  <li>
+<strong>Alignment with open agent standards:</strong> Follow relevant <a href="https://aaif.io/about">AAIF initiatives</a> under the Linux Foundation and contribute Kubeflow use cases to the MCP community.</li>
+  <li>
+<strong>Reusable workflow skills:</strong> Build on the skills catalog foundation and explore the published <a href="https://modelcontextprotocol.io/community/working-groups/skills-over-mcp">Skills over MCP extension</a>, so compatible assistants can discover workflow guidance alongside tools.</li>
+  <li>
+<strong>Broader workflow coverage:</strong> Extend support toward model registration, feature management, and Spark batch workloads, guided by community demand.</li>
+  <li>
+<strong>Stronger operational support:</strong> Improve workload diagnostics, observability, and authorization for shared deployments.</li>
+</ul>
+
+<p>These are areas for community discussion rather than commitments for the next release. Follow the <a href="https://github.com/kubeflow/mcp-server/blob/main/ROADMAP.md">Kubeflow MCP Server ROADMAP</a> and the Kubeflow AI Agents Working Group to help shape priorities.</p>
+
+<hr>
+
+<h2 id="get-involved">
+<a class="anchor" href="#get-involved" aria-hidden="true"><span class="octicon octicon-link"></span></a>Get Involved</h2>
+
+<p>Kubeflow MCP Server is an open-source project under the Kubeflow ecosystem, driven by community contributions across client modules, safety tests, documentation, and agent skills.</p>
+
+<p><strong>Resources:</strong></p>
+
+<ul>
+  <li><a href="https://github.com/kubeflow/mcp-server">GitHub Repository</a></li>
+  <li><a href="https://github.com/kubeflow/mcp-server/releases/tag/0.2.1">v0.2.1 Release Notes</a></li>
+  <li><a href="https://github.com/kubeflow/mcp-server/blob/main/docs/quickstart.md">Quickstart &amp; Troubleshooting Guide</a></li>
+  <li><a href="https://github.com/kubeflow/mcp-server/blob/main/ARCHITECTURE.md">Architecture Overview</a></li>
+  <li><a href="https://github.com/kubeflow/mcp-server/blob/main/docs/CONVENTIONS.md">Client Module Conventions</a></li>
+  <li><a href="https://github.com/kubeflow/mcp-server/blob/main/ROADMAP.md">Development Roadmap</a></li>
+</ul>
+
+<p><strong>Connect with the Community:</strong></p>
+
+<ul>
+  <li>Join <a href="https://app.slack.com/client/T08PSQ7BQ/C0BSRBPNDHP">#kubeflow-mcp-server</a> and <a href="https://app.slack.com/client/T08PSQ7BQ/C0BQQRSPK6Z">#kubeflow-wg-agents</a> on <a href="https://www.kubeflow.org/docs/about/community/#kubeflow-slack-channels">CNCF Slack</a>.</li>
+  <li>Follow the <a href="https://bit.ly/kubeflow-mcp-wg-notes">Kubeflow WG Agents Meeting Notes</a>.</li>
+</ul>
+
+<p>We welcome feedback, ideas, and contributions from the community.</p>
+
+<hr>
+
+<h2 id="references">
+<a class="anchor" href="#references" aria-hidden="true"><span class="octicon octicon-link"></span></a>References</h2>
+
+<ol>
+  <li>
+<a href="https://blog.kubeflow.org/introducing-kubeflow-mcp/">Introducing Kubeflow MCP</a> — background and original vision.</li>
+  <li><a href="https://github.com/kubeflow/mcp-server/releases/tag/0.2.1">v0.2.1 Release Notes</a></li>
+  <li>
+<a href="https://github.com/kubeflow/mcp-server/blob/0.2.1/docs/quickstart.md">Quickstart &amp; Troubleshooting</a> — installation and setup.</li>
+  <li>
+<a href="https://github.com/kubeflow/mcp-server/tree/0.2.1/examples">Deployment &amp; Integration Examples</a> — Kubernetes, kagent, agentgateway, and observability.</li>
+  <li>
+<a href="https://github.com/kubeflow/mcp-server/blob/0.2.1/docs/design/mutation-safety.md">Mutation Authorization &amp; Safety Model</a> — permissions and confirmation behavior.</li>
+  <li>
+<a href="https://modelcontextprotocol.io/">Model Context Protocol</a> — protocol documentation.</li>
+  <li>
+<a href="https://modelcontextprotocol.io/community/working-groups/skills-over-mcp">Skills over MCP Working Group</a> — skills discovery and interoperability.</li>
+  <li>
+<a href="https://aaif.io/about">Agentic AI Foundation</a> — broader open agent ecosystem under the Linux Foundation.</li>
+</ol>
+
+<hr>
+
+<p><em>The Kubeflow MCP Server is an Apache 2.0 open-source project under the <a href="https://www.kubeflow.org/">Kubeflow</a> umbrella, a CNCF Graduated project.</em></p>
+
+  </div><!-- from https://github.com/utterance/utterances -->
+<script src="https://utteranc.es/client.js"
+        repo="kubeflow/blog"
+        issue-term="title"
+        label="blogpost-comment"
+        theme="github-light"
+        crossorigin="anonymous"
+        async>
+</script><a class="u-url" href="/kubeflow-mcp-v0.2/" hidden></a>
+</article>
+      </div>
+    </main><footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+
+  <div class="wrapper">
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col">
+        <p class="feed-subscribe">
+          <a href="/feed.xml">
+            <svg class="svg-icon orange">
+              <use xlink:href="/assets/minima-social-icons.svg#rss"></use>
+            </svg><span>Subscribe</span>
+          </a>
+        </p>
+        <ul class="contact-list">
+          <li class="p-name"></li>
+          <li><a class="u-email" href="mailto:"></a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p>The Machine Learning Toolkit for Kubernetes.</p>
+      </div>
+    </div>
+
+    <div class="social-links"><ul class="social-media-list"><li><a rel="me" href="https://github.com/kubeflow" target="_blank" title="kubeflow"><svg class="svg-icon grey"><use xlink:href="/assets/minima-social-icons.svg#github"></use></svg></a></li><li><a rel="me" href="https://twitter.com/kubeflow" target="_blank" title="kubeflow"><svg class="svg-icon grey"><use xlink:href="/assets/minima-social-icons.svg#twitter"></use></svg></a></li></ul>
+</div>
+
+  </div>
+
+</footer>
+</body>
+
+</html>

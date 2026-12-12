@@ -7,7 +7,7 @@ description: "Announcing the 2.0 release of Kubeflow Workspaces (Notebooks v2), 
 hide: false
 categories: [release, workspaces]
 permalink: /kubeflow-workspaces-2.0/
-author: "Siyuan Zhang"
+author: "Siyuan Zhang, Christian Heusel, Mathew Wicks"
 ---
 
 *Kubeflow Community Release | Open Source AI & MLOps*
@@ -20,7 +20,7 @@ We are thrilled to announce the official 2.0 release of Kubeflow Workspaces (Not
 
 Interactive development is the launchpad for modern AI workflows, but running notebooks on Kubernetes historically meant wrestling with raw PodSpecs, complex cluster permissions, and runaway GPU costs from idle sessions. Kubeflow Workspaces 2.0 re-imagines this experience: a modular, extensible platform where data scientists launch self-service cloud environments in seconds, while platform engineers maintain complete guardrails over security, compute, and cost.
 
-![Kubeflow Workspaces 2.0 architecture connecting users, IDEs, and AI coding agents to Kubeflow Trainer, Ray, and Apache Spark on Kubernetes](/images/2026-12-12-announcing-kubeflow-workspaces-2.0/workspaces-architecture.png)
+![Kubeflow Workspaces 2.0 architecture connecting users, IDEs, and AI coding agents to Kubeflow Trainer, Ray, and Apache Spark on Kubernetes](/images/2026-12-27-announcing-kubeflow-workspaces-2.0/workspaces-architecture.png)
 
 For a deep dive of how these capacities come together, check out the 2026 KubeCon Talk - [The Missing Front Door to Your AI Supercomputer - Kubeflow Workspaces](https://youtu.be/56H0dikWLQ4?si=gbJbPvEU_lpoTtLN).
 
@@ -34,7 +34,7 @@ For a deep dive of how these capacities come together, check out the 2026 KubeCo
 - **In-Place Dynamic Updates:** Scale resources, swap accelerator tiers, or update container images without deleting and rebuilding environments.
 - **Smart Lifecycle & Cost Controls:** Automated activity-based rules detect idle sessions and safely cull or pause workloads, saving thousands on GPU compute.
 
-![Kubeflow Workspaces 2.0 UI walkthrough](/images/2026-12-12-announcing-kubeflow-workspaces-2.0/workspaces-ui-demo.gif)
+![Kubeflow Workspaces 2.0 UI walkthrough](/images/2026-12-27-announcing-kubeflow-workspaces-2.0/workspaces-ui-demo.gif)
 
 ---
 

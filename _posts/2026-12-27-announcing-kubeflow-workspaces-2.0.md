@@ -22,7 +22,7 @@ Interactive development is the launchpad for modern AI workflows, but running no
 
 ![Kubeflow Workspaces 2.0 architecture connecting users, IDEs, and AI coding agents to Kubeflow Trainer, Ray, and Apache Spark on Kubernetes](/images/2026-12-27-announcing-kubeflow-workspaces-2.0/workspaces-architecture.png)
 
-For a deep dive of how these capacities come together, check out the 2026 KubeCon Talk - [The Missing Front Door to Your AI Supercomputer - Kubeflow Workspaces](https://youtu.be/56H0dikWLQ4?si=gbJbPvEU_lpoTtLN).
+For a deep dive of how these capacities come together, check out the 2026 KubeCon Talk - [The Missing Front Door to Your AI Supercomputer - Kubeflow Workspaces](https://www.youtube.com/watch?v=fn_CEETLrQk).
 
 ---
 

@@ -10,8 +10,6 @@ permalink: /kubeflow-workspaces-2.0/
 author: "Siyuan Zhang, Christian Heusel, Mathew Wicks"
 ---
 
-*Kubeflow Community Release | Open Source AI & MLOps*
-
 We are thrilled to announce the official 2.0 release of Kubeflow Workspaces (Notebooks v2)! Re-architected from the ground up, Kubeflow Workspaces transforms interactive development on Kubernetes into a streamlined, enterprise-grade, and persona-driven experience.
 
 ---
@@ -22,14 +20,16 @@ Interactive development is the launchpad for modern AI workflows, but running no
 
 ![Kubeflow Workspaces 2.0 architecture connecting users, IDEs, and AI coding agents to Kubeflow Trainer, Ray, and Apache Spark on Kubernetes](/images/2026-12-27-announcing-kubeflow-workspaces-2.0/workspaces-architecture.png)
 
-For a deep dive of how these capacities come together, check out the 2026 KubeCon Talk - [The Missing Front Door to Your AI Supercomputer - Kubeflow Workspaces](https://www.youtube.com/watch?v=fn_CEETLrQk).
+For a deep dive of how these capacities come together, check out the 2026 KubeCon Talk - [The Missing Front Door to Your AI Supercomputer - Kubeflow Workspaces](https://www.youtube.com/watch?v=fn_CEETLrQk), as well as [Andy's demo from the community call](https://youtu.be/d_fykFYRxYs).
 
 ---
 
 ## Key Highlights in 2.0
 
 - **Multi-IDE Support:** Native first-class support for JupyterLab, VS Code (code-server), RStudio, and any other custom web IDEs.
-- **Dual-Persona Architecture:** Admins curate `WorkspaceKind` templates (approved images, hardware sizes, security guardrails); ML practitioners create environments via the UI with zero YAML involved.
+- **Dual-Persona Architecture:**
+  - **Admins** curate `WorkspaceKind` templates (approved images, hardware sizes, security guardrails).
+  - **ML practitioners** create environments via the UI with zero YAML involved.
 - **Frictionless Self-Service UI:** Launch and configure environments through an intuitive 3-step dashboard wizard without requiring Kubernetes expertise.
 - **In-Place Dynamic Updates:** Scale resources, swap accelerator tiers, or update container images without deleting and rebuilding environments.
 - **Smart Lifecycle & Cost Controls:** Automated activity-based rules detect idle sessions and safely cull or pause workloads, saving thousands on GPU compute.
@@ -47,14 +47,21 @@ For a deep dive of how these capacities come together, check out the 2026 KubeCo
 | Supported IDEs | Primarily Jupyter-centric | JupyterLab, VS Code, RStudio, any custom web IDEs |
 | Environment Updates | Delete and recreate required | Live in-place editing of compute and images |
 | Platform Control | Permissive user access or rigid configs | Granular admin guardrails, templates & policies |
-
-**Architecture & Extensibility:** Built on a Go/Kubebuilder controller, a Go backend REST API, and a React UI. Workspaces runs seamlessly with the [Kubeflow Community Distribution](https://github.com/kubeflow/community-distribution/) or as a lightweight standalone component (coming soon!).
+| Architecture & Extensibility | Legacy controller & web app | Go/Kubebuilder controller, Go backend REST API, and React UI; runs with the [Kubeflow Community Distribution](https://github.com/kubeflow/community-distribution/) or standalone (coming soon!) |
 
 ---
 
 ## Looking Ahead: The Bridge to AI Supercomputing
 
-As AI/ML workloads scale, Kubeflow Workspaces is evolving beyond a traditional cloud workstation into a unified, secure gateway. It bridges both human practitioners (data scientists and infrastructure engineers) and autonomous AI coding agents—such as Codex and Claude—directly to Kubernetes clusters and high-performance accelerator pools. Looking ahead to the 2027 roadmap (Workspaces 2.1 and 2.2), upcoming capabilities will introduce enhanced per-user isolation alongside off-workspace resource tracking to seamlessly monitor distributed AI workloads across framework ecosystems like Ray, Spark, and PyTorch Trainer. Furthermore, future releases will feature direct SSH and TCP connectivity into Workspaces for agentic and lightweight CLI workflows, in-place pause and resume functionality that preserves underlying files and state, and the ability to generate reusable image configurations directly from active sessions.
+As AI/ML workloads scale, Kubeflow Workspaces is evolving beyond a traditional cloud workstation into a unified, secure gateway. It bridges both human practitioners (data scientists and infrastructure engineers) and autonomous AI coding agents—such as Codex and Claude—directly to Kubernetes clusters and high-performance accelerator pools.
+
+Looking ahead to the 2027 roadmap (Workspaces 2.1 and 2.2), planned upcoming capabilities include:
+
+- Enhanced **per-user isolation** to strengthen the platform's safety.
+- **Off-workspace resource tracking** to seamlessly monitor distributed AI workloads across framework ecosystems like Ray, Spark, and PyTorch Trainer.
+- **Direct SSH and TCP connectivity into Workspaces** for agentic and lightweight CLI workflows.
+- **In-place pause and resume functionality** that preserves underlying files and state of a workspace.
+- **Generating reusable image configurations** directly from active sessions for classroom-like settings and batch execution of ML workflows.
 
 ---
 

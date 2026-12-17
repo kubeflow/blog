@@ -20,7 +20,11 @@ Interactive development is the launchpad for modern AI workflows, but running no
 
 ![Kubeflow Workspaces 2.0 architecture connecting users, IDEs, and AI coding agents to Kubeflow Trainer, Ray, and Apache Spark on Kubernetes](/images/2026-12-27-announcing-kubeflow-workspaces-2.0/workspaces-architecture.png)
 
-For a deep dive of how these capacities come together, check out the 2026 KubeCon Talk - [The Missing Front Door to Your AI Supercomputer - Kubeflow Workspaces](https://www.youtube.com/watch?v=fn_CEETLrQk), as well as [Andy's demo from the community call](https://youtu.be/d_fykFYRxYs).
+For a deep dive into how these capabilities come together, check out these talks and demos:
+
+- 2026 KubeCon Talk: [The Missing Front Door to Your AI Supercomputer - Kubeflow Workspaces](https://www.youtube.com/watch?v=fn_CEETLrQk)
+- [AI Workspaces for the Modern Era – Kubeflow Notebooks v2](https://www.youtube.com/watch?v=56H0dikWLQ4&t)
+- [Kubeflow Workspaces 2.0 at the Community Call](https://www.youtube.com/watch?v=9zQVdN_xBfE)
 
 ---
 
@@ -71,7 +75,8 @@ Ready to supercharge your cloud-native ML developer experience? Kubeflow Workspa
 
 - **Explore the Documentation & Guides:** Visit the [Kubeflow Workspaces Overview](https://www.kubeflow.org/docs/components/workspaces/overview/) to learn more about concepts, architecture, and operator guides.
 - **Deploy the Release:** Follow the official [Deployment Guide](https://www.kubeflow.org/docs/components/workspaces/operator-guides/deployment-guide/) to get Workspaces running with Kustomize in your cluster, or migrate to Workspaces if you are using Kubeflow Notebooks V1 (V1 will be deprecated around April 2027).
-- **Join the Community:** Star the repository on GitHub ([kubeflow/notebooks](https://github.com/kubeflow/notebooks/)), drop by our [weekly community syncs](https://www.kubeflow.org/docs/about/community/#list-of-available-meetings), and join the conversation in [#kubeflow-notebooks](https://cloud-native.slack.com/archives/C073W562HFY) on CNCF Slack!
+- **Join the Community:** First, [join CNCF Slack](https://www.kubeflow.org/docs/about/community/#kubeflow-slack-channels), then head over to [#kubeflow-notebooks](https://cloud-native.slack.com/archives/C073W562HFY) and introduce yourself! You can also drop by our [weekly community meetings](https://www.kubeflow.org/docs/about/community/#list-of-available-meetings).
+- **Star the Repository:** Check out and star [kubeflow/notebooks](https://github.com/kubeflow/notebooks/) on GitHub.
 
 Try it out & report bugs! We want your feedback to make Kubeflow Workspaces even better. Test out Workspaces in your clusters with your favorite IDEs, and please report any bugs, edge cases, or feature requests on [GitHub](https://github.com/kubeflow/notebooks/issues) or chat directly with the team in [#kubeflow-notebooks](https://cloud-native.slack.com/archives/C073W562HFY) on CNCF Slack.
 

@@ -22,9 +22,9 @@ Interactive development is the launchpad for modern AI workflows, but running no
 
 For a deep dive into how these capabilities come together, check out these talks and demos:
 
-- 2026 KubeCon Talk: [The Missing Front Door to Your AI Supercomputer - Kubeflow Workspaces](https://www.youtube.com/watch?v=fn_CEETLrQk)
+- [The Missing Front Door to Your AI Supercomputer - Kubeflow Workspaces](https://www.youtube.com/watch?v=fn_CEETLrQk)
 - [AI Workspaces for the Modern Era – Kubeflow Notebooks v2](https://www.youtube.com/watch?v=56H0dikWLQ4&t)
-- [Kubeflow Workspaces 2.0 at the Community Call](https://www.youtube.com/watch?v=9zQVdN_xBfE)
+- [Kubeflow Workspaces 2.0 demo at the Community Call](https://www.youtube.com/watch?v=9zQVdN_xBfE)
 
 ---
 

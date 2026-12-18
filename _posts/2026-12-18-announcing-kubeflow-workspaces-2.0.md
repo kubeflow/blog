@@ -18,7 +18,7 @@ We are thrilled to announce the official 2.0 release of Kubeflow Workspaces (Not
 
 Interactive development is the launchpad for modern AI workflows, but running notebooks on Kubernetes historically meant wrestling with raw PodSpecs, complex cluster permissions, and runaway GPU costs from idle sessions. Kubeflow Workspaces 2.0 re-imagines this experience: a modular, extensible platform where data scientists launch self-service cloud environments in seconds, while platform engineers maintain complete guardrails over security, compute, and cost.
 
-![Kubeflow Workspaces 2.0 architecture connecting users, IDEs, and AI coding agents to Kubeflow Trainer, Ray, and Apache Spark on Kubernetes](/images/2026-12-27-announcing-kubeflow-workspaces-2.0/workspaces-architecture.png)
+![Kubeflow Workspaces 2.0 architecture connecting users, IDEs, and AI coding agents to Kubeflow Trainer, Ray, and Apache Spark on Kubernetes](/images/2026-12-18-announcing-kubeflow-workspaces-2.0/workspaces-architecture.png)
 
 For a deep dive into how these capabilities come together, check out these talks and demos:
 
@@ -38,7 +38,7 @@ For a deep dive into how these capabilities come together, check out these talks
 - **In-Place Dynamic Updates:** Scale resources, swap accelerator tiers, or update container images without deleting and rebuilding environments.
 - **Smart Lifecycle & Cost Controls:** Automated activity-based rules detect idle sessions and safely cull or pause workloads, saving thousands on GPU compute.
 
-![Kubeflow Workspaces 2.0 UI walkthrough](/images/2026-12-27-announcing-kubeflow-workspaces-2.0/workspaces-ui-demo.gif)
+![Kubeflow Workspaces 2.0 UI walkthrough](/images/2026-12-18-announcing-kubeflow-workspaces-2.0/workspaces-ui-demo.gif)
 
 ---
 
